@@ -1,0 +1,58 @@
+# ---------------------------------------------------------------------------
+# HW9 .gitignore
+# ---------------------------------------------------------------------------
+
+# Datasets (populated by setup.sh / torchvision; never commit)
+data/
+!data/.gitkeep
+!data/_about.txt
+
+# Generated training artifacts (populated by run_all.sh)
+results/
+*.tar.gz
+!DLStudio-*.tar.gz
+
+# Model checkpoints — too large for git, also regenerable
+*.pt
+*.pth
+
+# Python byte-code + caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+.Python
+pip-wheel-metadata/
+build/
+dist/
+
+# Editable-install leftovers from `pip install -e DLStudio-2.5.6`
+DLStudio-2.5.6/build/
+DLStudio-2.5.6/*.egg-info/
+
+# Virtualenvs / conda envs
+.venv/
+venv/
+env/
+ENV/
+.env
+
+# IDE / editor noise
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# macOS
+.DS_Store
+._*
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb            # PDF §4.6 forbids submitting notebooks
+
+# Misc
+*.log
+!data/food101_download.log  # but this lives under data/ which is already ignored
+food101.pid
